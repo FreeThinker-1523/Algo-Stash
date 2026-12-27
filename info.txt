@@ -1,0 +1,25 @@
+Remove Underline from ALL links:
+a{ text-decoration: none;}
+
+If u want to remove from specific links , assign a class to the the links and 
+add the brackets code to the class.
+
+So we now have use fetch() to fetch only navbar.
+What if we want to fetch two items navbar & footer?
+
+https://www.w3schools.com/js/js_api_fetch.asp
+geeksforgeeks.org/javascript/javascript-fetch-method/
+https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
+medium.com/suyeonme/javascript-fetch-multiple-data-at-once-in-delay-9a74ef6afc7
+
+The fetch() function returns a 'Promise' which is fulfilled with a 'Response' object
+Ok. So what we are doing, is not present in links above but it is a good reading 
+We are making a js file making a function in there and calling the function from all html files
+This function is reusable, other thing was using promise.all but we had to copy that in every html file.
+I have also added the promise.all() code in js file for u to read.
+
+--------------
+Also as html is read sequantially, head is processed first  that is why 
+stylesheets and scripts are added in head, this ensures things are fully loaded 
+before the content is rendered.
+------------
