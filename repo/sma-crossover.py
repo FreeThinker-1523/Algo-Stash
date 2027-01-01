@@ -71,3 +71,11 @@ class BacktestResult:
     class SMASignalGenerator:
         # Job: Indicator & Signal Math  
         @staticmethod
+        def apply(data: pd.DataFrame, config: StrategyConfig) -> pd.DataFrame:
+            df = data.copy()
+            df["SMA_Short"]= df["Close"].rolling(window=config.short_window).mean()
+            df["SMA_Long"]= df["Close"].rolling(window=config.long_window).mean()
+            df["Signal"] = np.where(df["SMA_Short"]>df["SMA_Long"],1,0)
+            df["Position"] = df["Signal"].diff()
+            return df
+        
