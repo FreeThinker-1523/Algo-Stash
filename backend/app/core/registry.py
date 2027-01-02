@@ -11,7 +11,7 @@ class StrategyRegistry:
 
     _strategies: dict[str, type[BaseStrategy]] = {}
 
-    @classmethod
+    @classmethod # Built-In Decorator, read decorator module to understand.
     def register(cls, strategy_cls: type[BaseStrategy]) -> type[BaseStrategy]: # cls means class
         if not issubclass(strategy_cls, BaseStrategy) or strategy_cls is BaseStrategy:
             raise TypeError(f"{strategy_cls.__name__} must subclass BaseStrategy.")
